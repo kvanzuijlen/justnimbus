@@ -1,4 +1,4 @@
-from justnimbus.cloud import JustNimbusClient
+from justnimbus.cloud import AsyncJustNimbusClient, JustNimbusClient
 from justnimbus.exceptions import (
     InvalidClientID,
     JustNimbusConnectionError,
@@ -8,6 +8,7 @@ from justnimbus.local import JustNimbusLocalClient
 from justnimbus.model import JustNimbusLocalModel, JustNimbusModel
 
 __all__ = [
+    "AsyncJustNimbusClient",
     "InvalidClientID",
     "JustNimbusClient",
     "JustNimbusConnectionError",

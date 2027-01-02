@@ -167,14 +167,16 @@ def normalize_topic_prefix(topic_prefix: str) -> str:
     return normalized
 
 
-def validate_max_payload_bytes(max_payload_bytes: int) -> int:
-    """Validate that ``max_payload_bytes`` is a positive non-bool integer."""
+def validate_max_payload_bytes(
+    max_payload_bytes: int, *, name: str = "max_payload_bytes"
+) -> int:
+    """Validate that a byte-limit parameter is a positive non-bool integer."""
     if (
         isinstance(max_payload_bytes, bool)
         or not isinstance(max_payload_bytes, int)
         or max_payload_bytes <= 0
     ):
-        raise ValueError("max_payload_bytes must be a positive integer")
+        raise ValueError(f"{name} must be a positive integer")
     return max_payload_bytes
 
 
